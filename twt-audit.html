@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flip It. Read It. — The Whole Truth, Audited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F3EEE2;
+  --cream-dim:#EAE3D3;
+  --ink:#211C15;
+  --ink-soft:#4A4235;
+  --maroon:#7B2331;
+  --maroon-deep:#5A1622;
+  --mustard:#C9922E;
+  --sage:#5F7A52;
+  --alert:#B23A2A;
+  --line:#20191233;
+  --paper:#FBF8F1;
+  --radius:2px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--mustard); color:var(--ink);}
+img{max-width:100%; display:block;}
+a{color:inherit;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.display{font-family:'Archivo Black',sans-serif; text-transform:uppercase; letter-spacing:-0.01em;}
+.head{font-family:'Space Grotesk',sans-serif; font-weight:700;}
+
+/* ---------- layout helpers ---------- */
+.wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+section{position:relative; padding:96px 0;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--maroon);
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:18px;
+}
+.eyebrow::before{content:""; width:20px; height:2px; background:var(--maroon); display:inline-block;}
+h2.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:clamp(30px,4.2vw,50px);
+  letter-spacing:-0.01em;
+  line-height:1.05;
+  margin-bottom:20px;
+}
+.section-sub{
+  font-size:17px;
+  color:var(--ink-soft);
+  max-width:640px;
+  margin-bottom:48px;
+}
+.rule{border:none; border-top:2px solid var(--ink); margin:0;}
+.rule-thin{border:none; border-top:1px solid var(--line); margin:0;}
+.tag{
+  display:inline-block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border:1px solid var(--ink);
+  border-radius:20px;
+  font-weight:600;
+}
+.tag.maroon{background:var(--maroon); color:var(--paper); border-color:var(--maroon);}
+.tag.mustard{background:var(--mustard); color:var(--ink); border-color:var(--mustard);}
+.tag.sage{background:var(--sage); color:var(--paper); border-color:var(--sage);}
+.tag.alert{background:var(--alert); color:var(--paper); border-color:var(--alert);}
+
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* ---------- nav ---------- */
+header.topnav{
+  position:sticky; top:0; z-index:50;
+  background:var(--ink); color:var(--cream);
+  border-bottom:3px solid var(--mustard);
+}
+.nav-inner{
+  max-width:1120px; margin:0 auto; padding:0 28px;
+  display:flex; align-items:center; justify-content:space-between;
+  height:56px;
+}
+.nav-brand{font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; letter-spacing:.05em;}
+.nav-brand span{color:var(--mustard);}
+.nav-links{display:flex; gap:22px; list-style:none; font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase;}
+.nav-links a{text-decoration:none; opacity:.75; transition:opacity .2s;}
+.nav-links a:hover{opacity:1; color:var(--mustard);}
+@media(max-width:800px){.nav-links{display:none;}}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 40px; overflow:hidden;}
+.hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:start;}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+.hero h1{
+  font-family:'Archivo Black',sans-serif;
+  text-transform:uppercase;
+  font-size:clamp(40px,6.4vw,74px);
+  line-height:.98;
+  letter-spacing:-0.015em;
+  margin:14px 0 22px;
+}
+.hero h1 .accent{color:var(--maroon);}
+.hero-desc{font-size:18px; color:var(--ink-soft); max-width:520px; margin-bottom:28px;}
+.hero-byline{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  color:var(--ink-soft);
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  display:flex; gap:18px; flex-wrap:wrap;
+}
+.hero-byline b{color:var(--ink);}
+
+/* Nutrition facts panel — signature element */
+.nfacts{
+  background:var(--paper);
+  border:3px solid var(--ink);
+  padding:18px 20px 20px;
+  font-family:'IBM Plex Mono',monospace;
+}
+.nfacts .nf-title{font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:30px; line-height:1;}
+.nfacts .nf-sub{font-size:12px; color:var(--ink-soft); margin-top:2px;}
+.nfacts hr.thick{border:none; border-top:9px solid var(--ink); margin:10px 0 6px;}
+.nfacts hr.med{border:none; border-top:5px solid var(--ink); margin:6px 0;}
+.nf-servingline{display:flex; justify-content:space-between; font-size:13px; padding:3px 0; border-bottom:1px solid var(--ink);}
+.nf-row{display:flex; justify-content:space-between; font-size:13.5px; padding:6px 0; border-bottom:1px solid #20191255;}
+.nf-row.indent{padding-left:14px; font-size:12.5px; color:var(--ink-soft);}
+.nf-row b{font-weight:700;}
+.nf-row .dv{color:var(--maroon); font-weight:700;}
+.nf-foot{font-size:10.5px; color:var(--ink-soft); margin-top:10px; line-height:1.5;}
+
+/* ---------- stat strip ---------- */
+.statstrip{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+  background:var(--ink); border:1px solid var(--ink); margin-top:56px;
+}
+@media(max-width:760px){.statstrip{grid-template-columns:repeat(2,1fr);}}
+.stat{background:var(--cream); padding:22px 20px;}
+.stat .num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:34px; color:var(--maroon);}
+.stat .lbl{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); margin-top:4px;}
+
+/* ---------- timeline ---------- */
+.timeline{margin-top:10px; position:relative; padding-left:26px;}
+.timeline::before{content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:var(--line);}
+.tl-item{position:relative; padding-bottom:30px;}
+.tl-item::before{content:""; position:absolute; left:-26px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--maroon); border:2px solid var(--cream); outline:2px solid var(--maroon);}
+.tl-date{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--maroon); font-weight:600;}
+.tl-title{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px; margin:2px 0 4px;}
+.tl-desc{font-size:14.5px; color:var(--ink-soft); max-width:520px;}
+
+/* ---------- two col ---------- */
+.twocol{display:grid; grid-template-columns:1fr 1fr; gap:44px;}
+@media(max-width:820px){.twocol{grid-template-columns:1fr;}}
+
+/* ---------- product cards ---------- */
+.portfolio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:10px;}
+@media(max-width:820px){.portfolio-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.portfolio-grid{grid-template-columns:1fr;}}
+.pcard{background:var(--paper); border:1px solid var(--ink); padding:18px;}
+.pcard .pc-icon{font-family:'Archivo Black',sans-serif; font-size:22px; color:var(--maroon);}
+.pcard h4{font-family:'Space Grotesk',sans-serif; font-size:16px; margin:8px 0 6px;}
+.pcard p{font-size:13.5px; color:var(--ink-soft);}
+
+/* ---------- ingredients / SWOT panel ---------- */
+.ingr-grid{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--ink); border:1px solid var(--ink);}
+@media(max-width:820px){.ingr-grid{grid-template-columns:1fr;}}
+.ingr-block{background:var(--paper); padding:28px 26px;}
+.ingr-block h3{font-family:'Space Grotesk',sans-serif; font-size:19px; margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+.ingr-block.contains h3{color:var(--sage);}
+.ingr-block.opportunity h3{color:var(--mustard);}
+.ingr-block.allergen h3{color:var(--alert);}
+.ingr-block.threat h3{color:var(--maroon);}
+.ingr-block ul{list-style:none;}
+.ingr-block li{
+  font-size:14.5px; padding:9px 0; border-bottom:1px dashed var(--line);
+  display:flex; gap:10px;
+}
+.ingr-block li:last-child{border-bottom:none;}
+.ingr-block li::before{font-family:'IBM Plex Mono',monospace; font-weight:700; flex-shrink:0;}
+.ingr-block.contains li::before{content:"+"; color:var(--sage);}
+.ingr-block.opportunity li::before{content:"~"; color:var(--mustard);}
+.ingr-block.allergen li::before{content:"!"; color:var(--alert);}
+.ingr-block.threat li::before{content:"×"; color:var(--maroon);}
+.allergen-banner{
+  background:var(--alert); color:var(--paper); font-family:'IBM Plex Mono',monospace;
+  font-size:12px; letter-spacing:.05em; text-transform:uppercase; font-weight:700;
+  padding:9px 26px; text-align:center;
+}
+
+/* ---------- competitor table ---------- */
+.ctable{width:100%; border-collapse:collapse; font-size:14px; margin-top:8px;}
+.ctable th, .ctable td{padding:12px 14px; text-align:left; border-bottom:1px solid var(--line);}
+.ctable thead th{
+  font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--ink-soft); border-bottom:2px solid var(--ink); font-weight:600;
+}
+.ctable tr.highlight td{background:var(--paper); font-weight:600;}
+.ctable td:first-child{font-family:'Space Grotesk',sans-serif; font-weight:700;}
+.scroll-x{overflow-x:auto;}
+
+/* market share bars */
+.bars{margin-top:10px;}
+.bar-row{display:grid; grid-template-columns:130px 1fr 50px; align-items:center; gap:10px; margin-bottom:12px;}
+.bar-label{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px;}
+.bar-track{background:var(--cream-dim); height:22px; border:1px solid var(--ink); position:relative;}
+.bar-fill{height:100%; background:var(--maroon);}
+.bar-val{font-family:'IBM Plex Mono',monospace; font-size:13px; text-align:right;}
+
+/* ---------- social audit cards ---------- */
+.brand3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:8px;}
+@media(max-width:860px){.brand3{grid-template-columns:1fr;}}
+.brand-card{border:1px solid var(--ink); background:var(--paper); padding:20px;}
+.brand-card h4{font-family:'Space Grotesk',sans-serif; font-size:18px; margin-bottom:2px;}
+.brand-card .role{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--maroon); text-transform:uppercase; margin-bottom:14px;}
+.brand-card ul{list-style:none; font-size:13.5px;}
+.brand-card li{padding:6px 0; border-bottom:1px dashed var(--line);}
+.brand-card li:last-child{border-bottom:none;}
+.brand-card li b{display:block; font-size:11px; color:var(--ink-soft); text-transform:uppercase; font-family:'IBM Plex Mono',monospace; letter-spacing:.03em; margin-bottom:2px;}
+
+.kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--ink); border:1px solid var(--ink); margin:36px 0;}
+@media(max-width:760px){.kpi-row{grid-template-columns:repeat(2,1fr);}}
+.kpi{background:var(--cream); padding:18px;}
+.kpi .num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:26px;}
+.kpi .lbl{font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; color:var(--ink-soft); margin-top:2px;}
+
+/* problem cards */
+.problem-list{display:flex; flex-direction:column; gap:2px; background:var(--ink); border:1px solid var(--ink); margin-top:20px;}
+.problem{background:var(--paper); padding:20px 22px; display:grid; grid-template-columns:44px 1fr; gap:16px;}
+@media(max-width:640px){.problem{grid-template-columns:32px 1fr;}}
+.problem .pnum{font-family:'Archivo Black',sans-serif; font-size:26px; color:var(--cream-dim); -webkit-text-stroke:1.5px var(--maroon); color:transparent;}
+.problem h5{font-family:'Space Grotesk',sans-serif; font-size:16px; margin-bottom:6px;}
+.problem p{font-size:14px; color:var(--ink-soft); margin-bottom:6px;}
+.problem .fix{font-size:13.5px; background:var(--cream); border-left:3px solid var(--sage); padding:8px 12px; margin-top:8px;}
+.problem .fix b{color:var(--sage); font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;}
+
+/* episodes */
+.ep-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:18px;}
+@media(max-width:900px){.ep-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.ep-grid{grid-template-columns:1fr;}}
+.ep-card{border:1px solid var(--ink); background:var(--paper); padding:14px;}
+.ep-card .epn{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--maroon); font-weight:700;}
+.ep-card h5{font-family:'Space Grotesk',sans-serif; font-size:14.5px; margin:4px 0 6px;}
+.ep-card p{font-size:12.5px; color:var(--ink-soft);}
+
+/* ---------- receipts gallery ---------- */
+.proof-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:10px;}
+@media(max-width:900px){.proof-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.proof-grid{grid-template-columns:repeat(2,1fr);}}
+.proof{background:var(--ink); padding:8px 8px 12px; position:relative;}
+.proof img{border:1px solid #000; width:100%; height:auto;}
+.proof .cap{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--cream); margin-top:8px; text-align:center; letter-spacing:.03em;}
+.proof .badge{
+  position:absolute; top:14px; left:14px; z-index:2;
+  font-family:'IBM Plex Mono',monospace; font-size:9px; text-transform:uppercase; font-weight:700;
+  background:var(--mustard); color:var(--ink); padding:2px 6px; letter-spacing:.04em;
+}
+
+/* ---------- roots section ---------- */
+.roots-section{background:var(--ink); color:var(--cream);}
+.roots-section .eyebrow{color:var(--mustard);}
+.roots-section .eyebrow::before{background:var(--mustard);}
+.roots-section h2.section-title{color:var(--cream);}
+.roots-section .section-sub{color:#D8D0C0;}
+.quote-block{
+  border-left:3px solid var(--mustard); padding:6px 0 6px 22px; margin:36px 0;
+  font-family:'Space Grotesk',sans-serif; font-size:22px; font-style:normal; line-height:1.4; max-width:760px;
+}
+.quote-block cite{display:block; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#B7AD97; margin-top:10px; font-style:normal;}
+
+.problem-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:28px 0;}
+@media(max-width:760px){.problem-stats{grid-template-columns:1fr;}}
+.pstat{border:1px solid #ffffff30; padding:20px;}
+.pstat .num{font-family:'Archivo Black',sans-serif; font-size:38px; color:var(--mustard);}
+.pstat p{font-size:13px; color:#D8D0C0; margin-top:6px;}
+
+.roots-table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px;}
+.roots-table th, .roots-table td{padding:10px 12px; border-bottom:1px solid #ffffff20; text-align:left;}
+.roots-table thead th{font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:#B7AD97;}
+.roots-table td:first-child{font-family:'Space Grotesk',sans-serif; font-weight:600;}
+
+.sku-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px;}
+@media(max-width:820px){.sku-grid{grid-template-columns:1fr;}}
+.sku{border:1px solid #ffffff30; padding:16px;}
+.sku .price{font-family:'IBM Plex Mono',monospace; color:var(--mustard); font-size:13px; float:right;}
+.sku h5{font-family:'Space Grotesk',sans-serif; font-size:16px;}
+.sku p{font-size:12.5px; color:#C7BEA9; margin-top:6px;}
+
+/* real pack mockup, css-built */
+.packshot-row{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px;}
+@media(max-width:760px){.packshot-row{grid-template-columns:1fr;}}
+.packshot{background:var(--paper); border-radius:6px; overflow:hidden; box-shadow:0 20px 50px #00000060;}
+.packshot img{width:100%; display:block;}
+.packshot .cap{font-family:'IBM Plex Mono',monospace; font-size:11px; color:#000; background:var(--mustard); padding:8px 14px; text-align:center; letter-spacing:.03em;}
+
+/* cost ladder chart */
+.ladder{display:flex; align-items:flex-end; gap:10px; height:220px; margin-top:30px; padding:0 6px;}
+.ladder .col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;}
+.ladder .bar{width:100%; background:var(--mustard); position:relative;}
+.ladder .col.total .bar{background:var(--sage);}
+.ladder .amt{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--cream); margin-bottom:6px;}
+.ladder .lbl{font-family:'IBM Plex Mono',monospace; font-size:10px; color:#B7AD97; margin-top:8px; text-align:center; line-height:1.3;}
+
+/* revenue chart */
+.revchart{display:flex; align-items:flex-end; gap:36px; height:220px; margin-top:30px; justify-content:center;}
+.revchart .col{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; width:120px;}
+.revchart .bar{width:100%; background:linear-gradient(180deg,var(--mustard),#a06f1e);}
+.revchart .amt{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px; color:var(--cream); margin-bottom:8px;}
+.revchart .lbl{font-family:'IBM Plex Mono',monospace; font-size:11px; color:#B7AD97; margin-top:10px; text-align:center;}
+
+/* retail steps */
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; counter-reset:step;}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.steps{grid-template-columns:1fr;}}
+.step{border:1px solid #ffffff30; padding:16px; position:relative;}
+.step::before{counter-increment:step; content:counter(step); font-family:'Archivo Black',sans-serif; font-size:26px; color:var(--mustard);}
+.step h5{font-family:'Space Grotesk',sans-serif; font-size:14.5px; margin:8px 0 6px;}
+.step p{font-size:12.5px; color:#C7BEA9;}
+
+/* narrative shift table already covered by roots-table */
+
+/* risk grid */
+.risk-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px;}
+@media(max-width:760px){.risk-grid{grid-template-columns:1fr;}}
+.risk{border-left:3px solid var(--alert); padding:4px 0 4px 16px;}
+.risk h5{font-family:'Space Grotesk',sans-serif; font-size:14.5px;}
+.risk p{font-size:13px; color:#C7BEA9; margin-top:4px;}
+
+/* verdict */
+.verdict{
+  background:var(--paper); border:3px solid var(--ink); padding:44px 40px; margin-top:10px;
+}
+@media(max-width:640px){.verdict{padding:28px 22px;}}
+.verdict h3{font-family:'Space Grotesk',sans-serif; font-size:26px; margin-bottom:16px;}
+.verdict p{font-size:15.5px; color:var(--ink-soft); max-width:760px;}
+.verdict .stamp{
+  margin-top:24px; display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:12px;
+  border:2px solid var(--maroon); color:var(--maroon); padding:8px 16px; transform:rotate(-2deg); font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+}
+
+footer{background:var(--ink); color:#B7AD97; padding:50px 0 34px;}
+.footer-inner{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;}
+.barcode{display:flex; gap:2px; align-items:flex-end; height:34px;}
+.barcode span{display:block; background:var(--cream); width:2px;}
+footer p{font-family:'IBM Plex Mono',monospace; font-size:11.5px; line-height:1.7;}
+footer .credit{font-size:12px; color:var(--cream);}
+
+/* back to top nub */
+.pagejump{
+  position:fixed; bottom:22px; right:22px; z-index:60;
+  background:var(--maroon); color:var(--paper); border:none;
+  font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
+  padding:10px 14px; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.pagejump.show{opacity:1; pointer-events:auto;}
+
+@media(max-width:640px){
+  section{padding:64px 0;}
+  .hero{padding:56px 0 30px;}
+}
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="nav-inner">
+    <div class="nav-brand">TWT<span>/</span>AUDIT<span>.</span>2026</div>
+    <ul class="nav-links">
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#ingredients">Ingredients</a></li>
+      <li><a href="#competition">Competition</a></li>
+      <li><a href="#social">Social</a></li>
+      <li><a href="#receipts">Receipts</a></li>
+      <li><a href="#roots">TWT Roots</a></li>
+      <li><a href="#verdict">Verdict</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Unofficial Brand Audit &middot; Not Sponsored, Not Salty</div>
+      <h1>We Flipped<br>The <span class="accent">Pack.</span></h1>
+      <p class="hero-desc">The Whole Truth built an entire brand on "flip it, read it, decide for yourself." So that's exactly what we did &mdash; to <em>them</em>. Every ingredient of this audit is on the front. No hidden sugar, no hidden agenda, one (1) genuinely useful idea for what TWT does next.</p>
+      <div class="hero-byline">
+        <span>Prepared by <b>Vedant</b></span>
+        <span>Aug 2026</span>
+        <span>Brand strategy case study</span>
+        <span>Reading time: ~11 min</span>
+      </div>
+    </div>
+
+    <div class="nfacts reveal">
+      <div class="nf-title">Brand Facts</div>
+      <div class="nf-sub">The Whole Truth Foods, as of mid-2026</div>
+      <hr class="thick">
+      <div class="nf-servingline"><span>Serving Size</span><span>1 Full Audit</span></div>
+      <div class="nf-servingline"><span>Servings Per Founder</span><span>Several, on LinkedIn</span></div>
+      <hr class="med">
+      <div class="nf-row"><b>Founded</b><span>Nov 2019, Mumbai</span></div>
+      <div class="nf-row"><b>Total Funding Raised</b><span class="dv">~$72M</span></div>
+      <div class="nf-row indent"><span>Series D (Feb 2026)</span><span>$51M</span></div>
+      <div class="nf-row"><b>Revenue, FY25 (reported)</b><span class="dv">~₹216 Cr</span></div>
+      <div class="nf-row"><b>Instagram Following</b><span>393K</span></div>
+      <div class="nf-row"><b>Peak Post Engagement</b><span class="dv">10.5%</span></div>
+      <div class="nf-row"><b>Offline Reach</b><span>~1,200 of 20,000 pincodes</span></div>
+      <div class="nf-row"><b>Share of Bar Category</b><span class="dv">~5%</span></div>
+      <div class="nf-row"><b>Category Leader Instead</b><span>RiteBite, ~60%</span></div>
+      <div class="nf-foot">*Figures compiled from public reporting, brand social channels and industry estimates &mdash; treat as directional, not audited. Daily Value of Truth not established by any regulatory body.</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="statstrip">
+      <div class="stat"><div class="num">₹100&ndash;165</div><div class="lbl">Price per bar</div></div>
+      <div class="stat"><div class="num">80%</div><div class="lbl">FY24 YoY growth</div></div>
+      <div class="stat"><div class="num">$400M</div><div class="lbl">Est. valuation</div></div>
+      <div class="stat"><div class="num">0</div><div class="lbl">Refined sugar, allegedly</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAND PROFILE ============ -->
+<section id="profile">
+  <div class="wrap">
+    <div class="eyebrow">Section 01 &middot; Origin Story</div>
+    <h2 class="section-title reveal">From a Farmers' Market Stall<br>to a ₹200+ Crore Habit</h2>
+    <p class="section-sub reveal">Shashank Mehta left Unilever marketing, got frustrated with what packaged food doesn't tell you, teamed up with chef Rachna Aggarwal, and started selling bars out of a stall in late 2019. They sold out. That origin story is now doing more marketing work than most ad budgets ever will.</p>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-date">NOV 2019</div>
+        <div class="tl-title">Company founded, Mumbai</div>
+        <div class="tl-desc">Started at farmers' markets. Sold out on day one &mdash; the founding myth every pitch deck since has referenced.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">JAN 2023</div>
+        <div class="tl-title">Series B &mdash; $15M</div>
+        <div class="tl-desc">Led by Matrix/Z47. Funded factory scale-up and distribution.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">FEB 2025</div>
+        <div class="tl-title">Series C &mdash; $15M</div>
+        <div class="tl-desc">Led by Sofina. Implied valuation crossed ₹2,100 Cr.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">FEB 2026</div>
+        <div class="tl-title">Series D &mdash; $51M</div>
+        <div class="tl-desc">Led by Sofina & Sauce.vc, joined by Peak XV and others. Earmarked for manufacturing, supply chain, and pre-IPO prep.</div>
+      </div>
+    </div>
+
+    <hr class="rule-thin" style="margin:56px 0 44px;">
+
+    <div class="eyebrow">What's Actually In The Box</div>
+    <h2 class="section-title reveal" style="font-size:clamp(26px,3.4vw,36px);">The Product Portfolio, Speed-Run</h2>
+    <div class="portfolio-grid">
+      <div class="pcard"><div class="pc-icon">01</div><h4>Protein Bars</h4><p>The hero SKU. 12&ndash;20g protein, sweetened with dates/honey, ₹100&ndash;165 a pop. Tastes "less sweet, more homemade" &mdash; a compliment and a complaint depending who you ask.</p></div>
+      <div class="pcard"><div class="pc-icon">02</div><h4>Protein Powders</h4><p>Whey and plant lines, ₹3,999&ndash;4,000/kg. Marketed on "lightness" &mdash; minimal processing, easy on the gut.</p></div>
+      <div class="pcard"><div class="pc-icon">03</div><h4>Nut Spreads</h4><p>Peanut & almond butters sweetened only with dates. The "just nuts and dates" ingredient panel is doing a lot of brand-trust lifting here.</p></div>
+      <div class="pcard"><div class="pc-icon">04</div><h4>Dark Chocolate</h4><p>Bean-to-bar, 80&ndash;85% cacao, sweetened with dates/jaggery. TWT claims first-in-India full transparency on cacao content.</p></div>
+      <div class="pcard"><div class="pc-icon">05</div><h4>Muesli & Breakfast</h4><p>Oat and nut mixes, the quiet category that rounds out the "healthy pantry" positioning.</p></div>
+      <div class="pcard"><div class="pc-icon">06</div><h4>Kids' Food Drink</h4><p>New milk-mix line for 2&ndash;12 year olds, 7&ndash;8 clean ingredients. TWT's bet that transparency sells to parents too.</p></div>
+    </div>
+
+    <div style="margin-top:44px; padding:22px 26px; background:var(--paper); border-left:3px solid var(--maroon); font-size:15px;">
+      <b style="font-family:'Space Grotesk',sans-serif;">Who's actually buying this:</b> urban 20&ndash;40 year olds, ₹7&ndash;10 LPA+, gym-literate or gym-adjacent, digital-native, willing to pay 2&ndash;3x a mass-market bar for a label they trust. Which is a great customer to have &mdash; and a genuinely small slice of India.
+    </div>
+  </div>
+</section>
+
+<!-- ============ INGREDIENTS / SWOT ============ -->
+<section id="ingredients" style="background:var(--cream-dim);">
+  <div class="wrap">
+    <div class="eyebrow">Section 02 &middot; Reading The Label</div>
+    <h2 class="section-title reveal">SWOT, But Make It<br>An Ingredient Panel</h2>
+    <p class="section-sub reveal">If TWT can put "no added sugar, no palm oil, no BS" on a wrapper, we can put their own strengths and weaknesses on one too. Same energy, slightly more honest about the allergens.</p>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="allergen-banner">Manufactured in a facility that also processes: high CAC, thin margins, and category-defining hype</div>
+    <div class="ingr-grid">
+      <div class="ingr-block contains">
+        <h3>Contains (Strengths)</h3>
+        <ul>
+          <li>Genuine trust equity &mdash; full ingredient disclosure since day one, before "clean label" was a category</li>
+          <li>Founder-led storytelling that reads as authentic, not scripted (mostly)</li>
+          <li>In-house, FSSC-certified manufacturing &mdash; real control over quality</li>
+          <li>Marquee investor bench: Matrix, Sofina, Peak XV, Rainmatter</li>
+          <li>Category-defining product innovation (bean-to-bar, date-sweetened everything)</li>
+          <li>High repeat purchase &mdash; people who buy in, buy again</li>
+        </ul>
+      </div>
+      <div class="ingr-block opportunity">
+        <h3>May Contain Traces Of (Opportunities)</h3>
+        <ul>
+          <li>An entire second country's worth of customers in Tier 2/3 India, currently unaddressed</li>
+          <li>Corporate wellness &amp; B2B snack supply, barely tapped</li>
+          <li>Category expansion &mdash; RTD, breakfast, kids' nutrition already testing well</li>
+          <li>Export potential into MENA / diaspora markets craving "Indian clean label"</li>
+          <li>Untapped UGC &amp; influencer collab formats (see: Social Audit, page down)</li>
+        </ul>
+      </div>
+      <div class="ingr-block allergen">
+        <h3>Allergen Warning (Weaknesses)</h3>
+        <ul>
+          <li>Price locks out ~95% of India's population from ever trying the hero product</li>
+          <li>Offline reach: ~1,200 pincodes out of 20,000. Most of India has never seen this on a shelf</li>
+          <li>Occasional public-trust wobbles &mdash; disputed claims have drawn real Reddit heat</li>
+          <li>Founder-centric content creates a single point of failure for the whole brand voice</li>
+        </ul>
+      </div>
+      <div class="ingr-block threat">
+        <h3>Store Away From (Threats)</h3>
+        <ul>
+          <li>RiteBite &mdash; 60% of the bar category, and it's not close</li>
+          <li>ITC-backed Yoga Bar, ramping distribution muscle it didn't have before</li>
+          <li>Celebrity-anchored entrants: SuperYou (Ranveer Singh), BeastLife (Gaurav Taneja)</li>
+          <li>Big FMCG deciding "clean label" is worth entering properly &mdash; Amul, HUL, Nestlé all circling</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPETITION ============ -->
+<section id="competition">
+  <div class="wrap">
+    <div class="eyebrow">Section 03 &middot; The Shelf</div>
+    <h2 class="section-title reveal">Everyone Else Selling<br>You Protein Right Now</h2>
+    <p class="section-sub reveal">TWT sits at the premium, clean-label end of a shelf that's getting crowded fast &mdash; from a 2006 mass-market pioneer to a Bollywood star's snack company that launched last year.</p>
+
+    <div class="bars reveal">
+      <div class="bar-row"><div class="bar-label">RiteBite (Max Protein)</div><div class="bar-track"><div class="bar-fill" style="width:60%;"></div></div><div class="bar-val">~60%</div></div>
+      <div class="bar-row"><div class="bar-label">Yoga Bar</div><div class="bar-track"><div class="bar-fill" style="width:15%; background:var(--mustard);"></div></div><div class="bar-val">~15%</div></div>
+      <div class="bar-row"><div class="bar-label">The Whole Truth</div><div class="bar-track"><div class="bar-fill" style="width:5%; background:var(--sage);"></div></div><div class="bar-val">~5%</div></div>
+      <div class="bar-row"><div class="bar-label">Everyone else</div><div class="bar-track"><div class="bar-fill" style="width:20%; background:var(--ink-soft);"></div></div><div class="bar-val">~20%</div></div>
+    </div>
+    <p style="font-size:12.5px; color:var(--ink-soft); margin-top:4px; font-family:'IBM Plex Mono',monospace;">Approximate share of India's protein bar segment. TWT is the challenger brand everyone talks about and almost nobody's actual market leader.</p>
+
+    <div class="scroll-x" style="margin-top:44px;">
+      <table class="ctable">
+        <thead>
+          <tr><th>Brand</th><th>Clean Label</th><th>Price / Bar</th><th>Distribution</th><th>The Vibe</th></tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>The Whole Truth</td><td>Full disclosure</td><td>₹100&ndash;165</td><td>D2C / e-comm / q-comm</td><td>Science teacher who's also kind of hot</td></tr>
+          <tr><td>RiteBite</td><td>Uses additives</td><td>₹60&ndash;80</td><td>Everywhere, physically</td><td>The reliable older cousin</td></tr>
+          <tr><td>Yoga Bar</td><td>Natural-leaning</td><td>₹100&ndash;130</td><td>E-comm + modern trade</td><td>ITC's favourite adoptee</td></tr>
+          <tr><td>Clean & Green</td><td>Natural, ayurvedic</td><td>₹60&ndash;90</td><td>Patanjali network</td><td>Turmeric latte energy</td></tr>
+          <tr><td>SuperYou</td><td>Moderate</td><td>Varies</td><td>Q-comm heavy</td><td>Ranveer Singh's fever dream</td></tr>
+          <tr><td>BeastLife</td><td>Claims science, uses hype</td><td>Varies</td><td>D2C + YouTube funnel</td><td>Flying Beast's cinematic universe</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOCIAL AUDIT ============ -->
+<section id="social" style="background:var(--cream-dim);">
+  <div class="wrap">
+    <div class="eyebrow">Section 04 &middot; Social Media Audit</div>
+    <h2 class="section-title reveal">TWT vs BeastLife vs SuperYou:<br>Three Very Different Feeds</h2>
+    <p class="section-sub reveal">Same category, three completely different personalities. TWT teaches, BeastLife shocks, SuperYou memes. Only one of them is currently winning the "please buy this" game &mdash; and it's not the one educating you about lactose.</p>
+
+    <div class="brand3 reveal">
+      <div class="brand-card">
+        <h4>The Whole Truth</h4>
+        <div class="role">The Myth-Buster</div>
+        <ul>
+          <li><b>Content pillars</b>Food science, ingredient myths, "we tested it ourselves" reveals</li>
+          <li><b>Founder presence</b>High &mdash; Shashank on camera, constantly</li>
+          <li><b>CTA style</b>Soft. "Learn more," rarely "buy now"</li>
+          <li><b>Reach</b>393K followers, ~10.5% engagement on standout posts</li>
+        </ul>
+      </div>
+      <div class="brand-card">
+        <h4>BeastLife</h4>
+        <div class="role">The Shock Jock</div>
+        <ul>
+          <li><b>Content pillars</b>Gym culture, behind-the-scenes, viral stunts</li>
+          <li><b>Founder presence</b>High &mdash; Gaurav Taneja is the whole brand</li>
+          <li><b>CTA style</b>"Shop now," giveaways, contests</li>
+          <li><b>Reach</b>9M+ across Gaurav's channels, IG ~200K</li>
+        </ul>
+      </div>
+      <div class="brand-card">
+        <h4>SuperYou</h4>
+        <div class="role">The Meme Machine</div>
+        <ul>
+          <li><b>Content pillars</b>Pop-culture tie-ins, colour, chaos, Ranveer being Ranveer</li>
+          <li><b>Founder presence</b>High &mdash; celebrity co-founder as the hook</li>
+          <li><b>CTA style</b>Strong. Promo codes, swipe-ups, launches</li>
+          <li><b>Reach</b>~₹150 Cr ARR in year one; fast, loud, effective</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="num">~56K</div><div class="lbl">Reach on TWT's biggest single post</div></div>
+      <div class="kpi"><div class="num">2,000</div><div class="lbl">Reshares in 24 hrs, same post</div></div>
+      <div class="kpi"><div class="num">400+</div><div class="lbl">Comments, same post</div></div>
+      <div class="kpi"><div class="num">10.5%</div><div class="lbl">Engagement rate, vs typical ~2-3%</div></div>
+    </div>
+
+    <p style="font-size:14.5px; color:var(--ink-soft); max-width:680px;">The good news: when TWT's content lands, it <em>really</em> lands &mdash; that engagement rate is genuinely excellent. The less good news: it's inconsistent, founder-dependent, and light on the two things that reliably print money on social &mdash; user-generated content and an actual "buy now."</p>
+
+    <h3 class="head" style="font-size:24px; margin:56px 0 6px;">Nine Things Worth Fixing</h3>
+    <p style="color:var(--ink-soft); margin-bottom:6px; max-width:640px;">Condensed from the full social audit &mdash; the recurring issues, what to do about each, and why it matters.</p>
+    <div class="problem-list">
+      <div class="problem">
+        <div class="pnum">01</div>
+        <div><h5>It's all Shashank, all the time</h5><p>Founder-centric content limits variety and burns founder bandwidth.</p><div class="fix"><b>Fix</b> — Bring in 2&ndash;3 recurring on-camera voices (nutritionists, team, real customers) to diversify without diluting authenticity.</div></div>
+      </div>
+      <div class="problem">
+        <div class="pnum">02</div>
+        <div><h5>Near-zero user-generated content</h5><p>Reviews, unboxings, fan posts exist &mdash; TWT just isn't using them.</p><div class="fix"><b>Fix</b> — Launch a hashtag campaign (#TruthTaster), re-share fan content weekly, run a small giveaway to seed it.</div></div>
+      </div>
+      <div class="problem">
+        <div class="pnum">03</div>
+        <div><h5>CTAs are all "learn," never "buy"</h5><p>Soft calls-to-action build trust but leave money on the table.</p><div class="fix"><b>Fix</b> — One clear conversion prompt per week, folded naturally into an educational post, not instead of one.</div></div>
+      </div>
+      <div class="problem">
+        <div class="pnum">04</div>
+        <div><h5>Posting cadence is genuinely erratic</h5><p>The public Instagram "break" ceded a lot of algorithmic momentum.</p><div class="fix"><b>Fix</b> — A real content calendar, batch-produced a month ahead, so momentum doesn't depend on any one person's week.</div></div>
+      </div>
+      <div class="problem">
+        <div class="pnum">05</div>
+        <div><h5>Sometimes it reads like a lecture</h5><p>Heavy "did-you-know" energy can tip into textbook territory.</p><div class="fix"><b>Fix</b> — More story, less citation. Frame facts as things that happened to someone, not facts that exist in the abstract.</div></div>
+      </div>
+    </div>
+
+    <h3 class="head" style="font-size:24px; margin:56px 0 6px;">The Fix We'd Actually Ship: "Truth Lab"</h3>
+    <p style="color:var(--ink-soft); margin-bottom:6px; max-width:680px;">An 8&ndash;12 episode behind-the-scenes series turning TWT's biggest untapped asset &mdash; its actual R&amp;D and manufacturing floor &mdash; into content. Weekly, 30&ndash;90 seconds, one hook, one CTA.</p>
+    <div class="ep-grid">
+      <div class="ep-card"><div class="epn">EP. 01</div><h5>Bar Bootcamp</h5><p>Crush-testing new bars under weight. Pure satisfying-content energy.</p></div>
+      <div class="ep-card"><div class="epn">EP. 02</div><h5>What's Really In It?</h5><p>Side-by-side ingredient breakdown vs. a competitor. No names needed.</p></div>
+      <div class="ep-card"><div class="epn">EP. 03</div><h5>Date vs Sugar?</h5><p>A live glucose-monitor comparison. The single most shareable format on the list.</p></div>
+      <div class="ep-card"><div class="epn">EP. 06</div><h5>Truth Q&amp;A Live</h5><p>Shashank answers the top 3 fan questions from comments, fast-cut style.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECEIPTS ============ -->
+<section id="receipts">
+  <div class="wrap">
+    <div class="eyebrow">Section 05 &middot; Receipts</div>
+    <h2 class="section-title reveal">We Didn't Just Say It.<br>Here's The Screenshots.</h2>
+    <p class="section-sub reveal">Every claim above, pulled straight from the actual feeds &mdash; Instagram Reels, the Facebook page, the live Meta Ads Library, and honest-to-god customer reviews. Not planted. Probably.</p>
+
+    <div class="proof-grid reveal">
+      <div class="proof"><span class="badge">Instagram</span><img src="assets/proof_1.jpg" alt="TWT Instagram Reels grid showing view counts"><div class="cap">Reels wall &mdash; view counts 20K to 3.4M</div></div>
+      <div class="proof"><span class="badge">Instagram</span><img src="assets/proof_2.jpg" alt="TWT Instagram Reels grid, second view"><div class="cap">More reels &mdash; myth-busting is the throughline</div></div>
+      <div class="proof"><span class="badge">Facebook</span><img src="assets/proof_3.jpg" alt="Facebook search results for The Whole Truth Foods"><div class="cap">Facebook search &mdash; page, ads, UGC posts</div></div>
+      <div class="proof"><span class="badge">Facebook</span><img src="assets/proof_4.jpg" alt="TWT Facebook page pinned post about influencer marketing"><div class="cap">Pinned post: "Influencer marketing is broken"</div></div>
+      <div class="proof"><span class="badge">Reviews</span><img src="assets/proof_5.jpg" alt="Verified customer reviews on wholetruthfoods.com"><div class="cap">Verified reviews, wholetruthfoods.com</div></div>
+      <div class="proof"><span class="badge">Reviews</span><img src="assets/proof_6.jpg" alt="Rating distribution and common keywords chart"><div class="cap">Rating distribution + keyword cloud</div></div>
+      <div class="proof"><span class="badge">Ads Library</span><img src="assets/proof_7.jpg" alt="Meta Ads Library entry for Double Cocoa Plant Protein"><div class="cap">Live ad &mdash; Double Cocoa Plant Protein</div></div>
+      <div class="proof"><span class="badge">Ads Library</span><img src="assets/proof_8.jpg" alt="Meta Ads Library entry for kids Food Drink product"><div class="cap">Live ad &mdash; Food Drink Jr, for parents</div></div>
+      <div class="proof"><span class="badge">Ads Library</span><img src="assets/proof_9.jpg" alt="Meta Ads Library entry, clean snack bars"><div class="cap">Live ad &mdash; "Cleanest snack. Ever."</div></div>
+      <div class="proof"><span class="badge">Ads Library</span><img src="assets/proof_10.jpg" alt="Meta Ads Library entry featuring influencer collaboration WOLF"><div class="cap">Influencer collab ad &mdash; WOLF x TWT</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWT ROOTS ============ -->
+<section id="roots" class="roots-section">
+  <div class="wrap">
+    <div class="eyebrow">Section 06 &middot; The Actual Pitch</div>
+    <h2 class="section-title reveal">TWT Roots<br>Winning India 2 &amp; India 3</h2>
+    <p class="section-sub reveal">Everything above is diagnosis. This is the prescription: a sub-brand built on chana, moongfali, til and gud instead of whey &mdash; priced for a kirana shelf, not a quick-commerce cart.</p>
+
+    <div class="quote-block">
+      "India doesn't need another protein powder. It needs protein it already trusts &mdash; just not adulterated."
+      <cite>&mdash; The thesis this entire section is built on</cite>
+    </div>
+
+    <h3 class="head" style="font-size:22px; margin-bottom:6px;">The Gap Is Real, Not Invented</h3>
+    <div class="problem-stats">
+      <div class="pstat"><div class="num">~50%</div><p>of India's daily protein comes from cereals &mdash; low quality, poor amino profile</p></div>
+      <div class="pstat"><div class="num">11%</div><p>share of protein from pulses & legumes, vs. 19% recommended</p></div>
+      <div class="pstat"><div class="num">80%</div><p>of rural semi-arid households studied eat less protein than recommended</p></div>
+    </div>
+    <p style="font-size:14px; color:#C7BEA9; max-width:680px;">Source: CEEW study on India's protein intake (Dec 2025, NSSO 2023&ndash;24 data); Frontiers in Sustainable Food Systems, rural protein consumption study (2025). This is a documented public-health gap, not a manufactured category story &mdash; which is exactly the kind of foundation TWT's brand DNA is built to tell well.</p>
+
+    <hr class="rule-thin" style="border-color:#ffffff20; margin:56px 0 44px;">
+
+    <h3 class="head" style="font-size:22px; margin-bottom:16px;">Why Bars, Not a Cheaper Powder</h3>
+    <table class="roots-table">
+      <thead><tr><th></th><th>Protein Powder</th><th>Protein Bar (the wedge)</th></tr></thead>
+      <tbody>
+        <tr><td>Entry price</td><td>₹350&ndash;500, a considered purchase</td><td>₹20, an impulse buy</td></tr>
+        <tr><td>Behavior required</td><td>New habit &mdash; mixing, timing</td><td>None &mdash; substitutes existing snacking</td></tr>
+        <tr><td>Retail fit</td><td>Needs D2C / modern trade</td><td>Fits kirana, pan-shop, gym counter</td></tr>
+        <tr><td>Recommended role</td><td>Upsell, later</td><td><b>Lead product, now</b></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="head" style="font-size:22px; margin:52px 0 4px;">Launch Line-Up</h3>
+    <p style="font-size:14px; color:#C7BEA9; margin-bottom:6px;">A sub-brand, not a discounted flagship &mdash; own name, own price ladder, own voice. Protects TWT's premium equity while shedding the "clean-label purist" constraints that don't add trust in this market.</p>
+    <div class="sku-grid">
+      <div class="sku"><span class="price">₹20</span><h5>Chana & Gud Bar</h5><p>35g, ~8g protein. The hero flavor &mdash; culturally the most familiar profile on the shelf.</p></div>
+      <div class="sku"><span class="price">₹20</span><h5>Moongfali Til Bar</h5><p>35g, ~8g protein. Nuttier, gym-adjacent appeal for the second flavor slot.</p></div>
+      <div class="sku"><span class="price">₹120</span><h5>Mixed Multipack</h5><p>6 x 35g. The repeat-buyer, family-pack SKU built for the kirana shelf.</p></div>
+    </div>
+
+    <div class="packshot-row">
+      <div class="packshot"><img src="assets/product_bar.jpg" alt="TWT Roots Chana and Gud bar packaging mockup"><div class="cap">Concept mockup &mdash; single bar, kraft palette</div></div>
+      <div class="packshot"><img src="assets/product_multipack.jpg" alt="TWT Roots multipack mockup with Chana and Gud and Moongfali Til bars"><div class="cap">Concept mockup &mdash; 6 x 35g multipack, ₹120</div></div>
+    </div>
+    <p style="font-size:13px; color:#8f866f; margin-top:10px;">Design direction: chana brown, mustard, jaggery, til-adjacent tones &mdash; reads desi and familiar on a kirana shelf, not imported or intimidating. "Jo Bola, Wahi Diya" replaces TWT's English "radical transparency" framing with the same promise, spoken in the local register.</p>
+
+    <hr class="rule-thin" style="border-color:#ffffff20; margin:56px 0 44px;">
+
+    <h3 class="head" style="font-size:22px; margin-bottom:6px;">Unit Economics, Shown Honestly</h3>
+    <p style="font-size:14px; color:#C7BEA9; margin-bottom:6px; max-width:680px;">Per single 35g bar. Illustrative planning figures built from public bulk raw-material pricing and standard FMCG trade-margin conventions &mdash; directional, not audited.</p>
+    <div class="ladder">
+      <div class="col"><div class="amt">₹3.77</div><div class="bar" style="height:19%;"></div><div class="lbl">Raw<br>material</div></div>
+      <div class="col"><div class="amt">₹4.97</div><div class="bar" style="height:25%;"></div><div class="lbl">+ Packaging</div></div>
+      <div class="col"><div class="amt">₹7.50</div><div class="bar" style="height:38%;"></div><div class="lbl">Ex-factory<br>price</div></div>
+      <div class="col"><div class="amt">₹12.50</div><div class="bar" style="height:63%;"></div><div class="lbl">+ Distributor<br>margin</div></div>
+      <div class="col total"><div class="amt">₹20.00</div><div class="bar" style="height:100%;"></div><div class="lbl">MRP<br>(shelf price)</div></div>
+    </div>
+    <p style="font-size:13px; color:#8f866f; margin-top:14px;">~50% gross margin at ex-factory level &mdash; structurally simpler than TWT's whey-based cost base, since none of this needs cold-chain or imported inputs.</p>
+
+    <h3 class="head" style="font-size:22px; margin:52px 0 6px;">Getting Onto The Shelf</h3>
+    <div class="steps">
+      <div class="step"><h5>General trade via distributors</h5><p>Regional FMCG distributors covering kirana clusters, standard trade margins &mdash; not D2C-style pricing.</p></div>
+      <div class="step"><h5>Gym & trainer counters</h5><p>The highest-trust channel in Tier 2/3. A trainer's word converts better than any ad.</p></div>
+      <div class="step"><h5>Pharmacy counters</h5><p>Natural adjacency for a "verified, lab-tested" claim, riding existing supplement shelf space.</p></div>
+      <div class="step"><h5>WhatsApp + COD</h5><p>For reorders once trial has happened &mdash; removes the prepaid-card friction that kills D2C outside metros.</p></div>
+    </div>
+    <p style="font-size:13.5px; color:#C7BEA9; margin-top:16px;"><b style="color:var(--mustard);">What NOT to lead with:</b> Blinkit, Zepto, Instagram-led D2C. Thin penetration here, and it would burn acquisition budget against near-zero reach until physical retail builds the base first.</p>
+
+    <h3 class="head" style="font-size:22px; margin:52px 0 6px;">Three-Year Revenue Path</h3>
+    <p style="font-size:14px; color:#C7BEA9; margin-bottom:6px;">Conservative by design &mdash; a volume-and-trust-building model, not a hockey stick.</p>
+    <div class="revchart">
+      <div class="col"><div class="amt">₹2.4 Cr</div><div class="bar" style="height:15%;"></div><div class="lbl">Year 1<br>Pilot &middot; 3 states<br>7,000 outlets</div></div>
+      <div class="col"><div class="amt">₹12.6 Cr</div><div class="bar" style="height:52%;"></div><div class="lbl">Year 2<br>Scale &middot; 10 states<br>30,000 outlets</div></div>
+      <div class="col"><div class="amt">₹40.3 Cr</div><div class="bar" style="height:100%;"></div><div class="lbl">Year 3<br>Pan-India Tier 2/3<br>80,000 outlets</div></div>
+    </div>
+    <p style="font-size:13px; color:#8f866f; margin-top:14px; max-width:680px;">₹40 Cr by Year 3 is deliberately modest next to TWT's existing ₹216 Cr revenue base &mdash; that's the point. This isn't meant to replace the flagship growth story; it's meant to prove a distribution muscle (physical general trade) TWT doesn't currently have.</p>
+
+    <h3 class="head" style="font-size:22px; margin:52px 0 12px;">Worth Being Honest About</h3>
+    <div class="risk-grid">
+      <div class="risk"><h5>General trade is a different muscle entirely</h5><p>Distributor credit cycles and returns are operationally unlike D2C &mdash; likely needs a dedicated team, not an extension of e-commerce.</p></div>
+      <div class="risk"><h5>Margin compression is likely</h5><p>Regional distributors will push past the modelled trade margins once they have leverage.</p></div>
+      <div class="risk"><h5>Brand dilution risk</h5><p>If "by The Whole Truth" reads as the metro brand slumming it, it undercuts both products at once.</p></div>
+      <div class="risk"><h5>The shelf already has owners</h5><p>Regional snack brands and unbranded chana/chikki sellers already have these general-trade relationships.</p></div>
+    </div>
+
+    <div style="margin-top:36px; padding:20px 24px; border:1px solid #ffffff30; font-size:14.5px; max-width:760px;">
+      <b style="color:var(--mustard); font-family:'Space Grotesk',sans-serif;">Recommendation:</b> Pilot in 2&ndash;3 states with strong gym/trainer density before going pan-India. Treat Year 1 as proving general trade works for the brand, not as a revenue event.
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERDICT ============ -->
+<section id="verdict">
+  <div class="wrap">
+    <div class="eyebrow">Section 07 &middot; The Bottom Line</div>
+    <h2 class="section-title reveal">TWT Solved Trust.<br>Now It Has To Solve Reach.</h2>
+
+    <div class="verdict reveal">
+      <h3>Executive summary of the executive summary</h3>
+      <p>The Whole Truth has done something genuinely rare in Indian FMCG &mdash; built a brand people actually believe. That's the hard part, and it's done. What's left is distribution, affordability, and habit &mdash; the unglamorous plumbing that turns a beloved metro brand into a national one. Social content should lean harder into UGC and clearer CTAs without losing the trust-first voice that makes it work. And the biggest single lever isn't a better ad; it's a second product built for a second India, sold where that India actually shops.</p>
+      <p style="margin-top:14px;">TWT Roots is that lever &mdash; not a discount, not a downgrade, a genuinely different product for a genuinely underserved, well-documented need. Do it right, and it doesn't just add ₹40 Cr by Year 3. It gives TWT a growth story worth telling at the next round, and a real shot at being the brand that closes India's protein gap instead of just talking about it.</p>
+      <div class="stamp">Verified by Vedant, not by the FDA</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <p class="credit">TWT / AUDIT / 2026</p>
+      <p>Independent brand strategy case study, built for portfolio purposes.<br>Not affiliated with, endorsed by, or gaslighting The Whole Truth Foods.</p>
+    </div>
+    <div class="barcode" aria-hidden="true">
+      <span style="height:34px;"></span><span style="height:22px;"></span><span style="height:34px;"></span><span style="height:14px;"></span><span style="height:34px;"></span><span style="height:26px;"></span><span style="height:34px;"></span><span style="height:18px;"></span><span style="height:34px;"></span><span style="height:30px;"></span><span style="height:14px;"></span><span style="height:34px;"></span><span style="height:22px;"></span><span style="height:34px;"></span>
+    </div>
+  </div>
+</footer>
+
+<button class="pagejump" id="jumpTop">Back to top ↑</button>
+
+<script>
+  // reveal on scroll
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // back to top
+  const jumpBtn = document.getElementById('jumpTop');
+  window.addEventListener('scroll', ()=>{
+    jumpBtn.classList.toggle('show', window.scrollY > 900);
+  });
+  jumpBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+</body>
+</html>
